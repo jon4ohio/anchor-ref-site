@@ -17,11 +17,12 @@ export function RepoLink({ docPath, children, className = "" }: RepoLinkProps) {
   return (
     <a
       href={href}
-      className={`text-accent underline decoration-accent/30 underline-offset-2 hover:decoration-accent ${className}`}
+      className={`text-accent underline decoration-accent underline-offset-2 hover:decoration-accent ${className}`}
       target="_blank"
       rel="noopener noreferrer"
     >
       {children}
+      <span className="sr-only"> (opens in new tab)</span>
     </a>
   );
 }

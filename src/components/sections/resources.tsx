@@ -57,6 +57,7 @@ export function Resources() {
                   rel="noopener noreferrer"
                 >
                   {item.label}
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
             ))}
@@ -76,6 +77,7 @@ export function Resources() {
                   rel="noopener noreferrer"
                 >
                   {item.label}
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
                 {item.optional ? (
                   <span className="ml-2 text-xs text-muted">(optional)</span>

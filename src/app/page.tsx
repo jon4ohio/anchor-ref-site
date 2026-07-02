@@ -1,4 +1,3 @@
-import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { WhatIsAnchor } from "@/components/sections/what-is-anchor";
 import { WhyAnchor } from "@/components/sections/why-anchor";
@@ -27,7 +26,6 @@ export default function Home() {
       <CompanionCapabilities />
       <Resources />
       <CallForValidation />
-      <SiteFooter />
     </>
   );
 }

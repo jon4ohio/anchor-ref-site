@@ -12,11 +12,18 @@ export function CompanionCapabilities() {
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[32rem] border-collapse text-sm">
+          <caption className="sr-only">Companion capabilities</caption>
           <thead>
             <tr className="border-b border-border text-left">
-              <th className="py-3 pr-4 font-medium">Capability</th>
-              <th className="py-3 pr-4 font-medium">Companion project</th>
-              <th className="py-3 font-medium">Purpose</th>
+              <th scope="col" className="py-3 pr-4 font-medium">
+                Capability
+              </th>
+              <th scope="col" className="py-3 pr-4 font-medium">
+                Companion project
+              </th>
+              <th scope="col" className="py-3 font-medium">
+                Purpose
+              </th>
             </tr>
           </thead>
           <tbody>

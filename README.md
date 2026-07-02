@@ -58,11 +58,69 @@ npm run dev
 
 Visit [http://localhost:3000](http://localhost:3000).
 
+Keep the terminal open while developing. If the browser shows `ERR_CONNECTION_REFUSED`, the dev server is not running — run `npm run dev` again.
+
 ## Deployment
 
-1. Import the project in the [Vercel dashboard](https://vercel.com/new)
-2. Set environment variables from [`.env.example`](.env.example)
-3. Deploy and verify the preview URL before promoting to production
+This repository is a **public validation environment for Anchor**. Deployments serve validation—not the other way around. The repository remains the source of truth; Vercel is the current deployment platform.
+
+| Branch | Environment | Purpose |
+|--------|-------------|---------|
+| `main` | Production Validation Environment | Released repository state |
+| `feature/*` | Preview Validation Environment | Observation and review before release |
+
+### First-time setup (Vercel)
+
+1. Import the project in the [Vercel dashboard](https://vercel.com/new) → `jon4ohio/anchor-ref-site`
+2. Confirm settings: Next.js, build command `npm run build`, production branch `main`
+3. Enable **Preview Deployments** for all branches and PRs
+4. Link locally:
+
+```bash
+npm install
+npx vercel login
+npx vercel link          # creates .vercel/ (gitignored, local only)
+npx vercel pull          # downloads env vars to .env.local
+```
+
+5. Set `NEXT_PUBLIC_SITE_URL` in Vercel (production and preview) — drives Open Graph metadata in production
+
+See [`.env.example`](.env.example) for optional overrides. All other `NEXT_PUBLIC_*` vars have sensible defaults.
+
+### Local preview
+
+**Quick dev** (no Vercel link needed):
+
+```bash
+npm install
+cp .env.example .env.local   # optional
+npm run dev                  # http://localhost:3000
+```
+
+**Platform-faithful preview** (after `vercel link` + `vercel pull`):
+
+```bash
+npm run dev:vercel           # uses Vercel env and routing
+```
+
+### Deploy
+
+**GitHub auto-deploy** (primary): pushes to `main` update the Production Validation Environment; PRs and branch pushes create Preview Validation Environment URLs.
+
+**CLI ad-hoc deploys** (secondary):
+
+```bash
+npm run deploy:preview       # preview validation environment
+npm run deploy:prod          # production (verify preview first)
+```
+
+Verify a preview before promoting:
+
+```bash
+npx vercel curl / --deployment <preview-url>
+```
+
+**Local production build:**
 
 ```bash
 npm run build
