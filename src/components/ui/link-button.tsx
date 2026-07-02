@@ -32,6 +32,9 @@ export function LinkButton({
         : {})}
     >
       {children}
+      {external ? (
+        <span className="sr-only"> (opens in new tab)</span>
+      ) : null}
     </a>
   );
 }

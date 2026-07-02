@@ -58,6 +58,8 @@ npm run dev
 
 Visit [http://localhost:3000](http://localhost:3000).
 
+Keep the terminal open while developing. If the browser shows `ERR_CONNECTION_REFUSED`, the dev server is not running — run `npm run dev` again.
+
 ## Deployment
 
 This repository is a **public validation environment for Anchor**. Deployments serve validation—not the other way around. The repository remains the source of truth; Vercel is the current deployment platform.

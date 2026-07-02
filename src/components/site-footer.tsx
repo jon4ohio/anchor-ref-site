@@ -17,7 +17,7 @@ export function SiteFooter() {
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium">Links</p>
+            <h2 className="text-sm font-medium">Links</h2>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
                 <a
@@ -27,6 +27,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                 >
                   GitHub
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
               <li>
@@ -37,6 +38,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                 >
                   Documentation
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
               <li>
@@ -45,7 +47,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="text-sm font-medium">Release</p>
+            <h2 className="text-sm font-medium">Release</h2>
             <p className="mt-2 text-sm text-muted">
               Current: v{release.version} ({release.date})
             </p>

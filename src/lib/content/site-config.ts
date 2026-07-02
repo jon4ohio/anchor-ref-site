@@ -1,3 +1,9 @@
+function resolveSiteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return configured;
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   name: "Anchor",
   tagline: "Shared project understanding for humans and AI.",
@@ -21,7 +27,7 @@ export const siteConfig = {
     adrTemplates: process.env.NEXT_PUBLIC_ADR_TEMPLATES_URL ?? "",
     aiSkills: process.env.NEXT_PUBLIC_AI_SKILLS_URL ?? "",
   },
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  siteUrl: resolveSiteUrl(),
   repoBranch: "main",
 } as const;
 
@@ -32,5 +38,9 @@ export const navItems = [
   { label: "Principles", href: "#principles" },
   { label: "Release", href: "#release" },
   { label: "Validation", href: "#validation" },
+  { label: "Evidence", href: "#evidence-window" },
+  { label: "Questions", href: "#questions" },
+  { label: "Ecosystem", href: "#ecosystem" },
   { label: "Resources", href: "#resources" },
+  { label: "Participate", href: "#participate" },
 ] as const;
