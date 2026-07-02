@@ -1,13 +1,13 @@
 # Project Charter
 
 **Contract:** Project Entry (Reference Project instance)  
-**Repository:** [anchor-site](https://github.com/jon4ohio/anchor-site)
+**Repository:** [anchor-ref-site](https://github.com/jon4ohio/anchor-ref-site)
 
 ---
 
 ## Purpose
 
-anchor-site is the **official Anchor Reference Project**—a public, maintainer-owned demonstration of Anchor in practice.
+anchor-ref-site is the **official Anchor Reference Project**—a public, maintainer-owned demonstration of Anchor in practice.
 
 Every decision in this repository should reinforce its role as the canonical example of an Anchor-enabled project: clear contract ownership, evidence capture, and a complete path from adoption through contributing observations back to the framework.
 
@@ -35,8 +35,11 @@ This project adopts [Anchor](https://github.com/jon4ohio/anchor). Experience gui
 | Contract | Location |
 |----------|----------|
 | Project Entry | [project.md](project.md) (this file) |
+| Context | [context.md](context.md) |
+| Validation | [validation.md](validation.md) |
 | Handoff | [handoff.md](handoff.md) |
 | ADRs | [decisions/](decisions/) |
 | Evidence | [evidence/README.md](evidence/README.md) |
 | Glossary | [glossary.md](glossary.md) |
 | Roadmap | [roadmap.md](roadmap.md) |
+| Ecosystem (site) | [docs/ecosystem.md](../docs/ecosystem.md) |
